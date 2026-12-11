@@ -1696,6 +1696,7 @@ function periodRange(key, from, to){
   if(key==='2d') return [addDaysISO(hoje,-1),hoje];
   if(key==='7d') return [addDaysISO(hoje,-6),hoje];
   if(key==='30d') return [addDaysISO(hoje,-29),hoje];
+  if(key==='ano'){ const y=hoje.slice(0,4); return [`${y}-01-01`, hoje]; }
   if(key==='custom' && from && to) return from<=to?[from,to]:[to,from];
   if(typeof key==='string' && key.slice(0,2)==='m:') return monthRangeKey(key.slice(2));
   return mesRange();
@@ -1753,6 +1754,7 @@ function viewFinanceiro(){
       <button class="${finPeriod==='7d'?'on':''}" onclick="setFinPeriod('7d')">7 dias</button>
       <button class="${finPeriod==='mes'?'on':''}" onclick="setFinPeriod('mes')">Mês</button>
       <button class="${finPeriod==='30d'?'on':''}" onclick="setFinPeriod('30d')">30 dias</button>
+      <button class="${finPeriod==='ano'?'on':''}" onclick="setFinPeriod('ano')">Ano</button>
     </div>
     ${periodExtraControls('fin')}
     <div class="spacer"></div>
@@ -1899,6 +1901,7 @@ function periodLabelHumano(key,a,b){
   if(key==='2d') return 'últimos 2 dias';
   if(key==='7d') return 'últimos 7 dias';
   if(key==='30d') return 'últimos 30 dias';
+  if(key==='ano') return 'ano de '+todayISO().slice(0,4);
   if(typeof key==='string' && key.slice(0,2)==='m:') return monthLabel(key.slice(2));
   if(key==='custom') return isoToBRShort(a)+' a '+isoToBRShort(b);
   return 'este mês';
